@@ -1,0 +1,263 @@
+// Palette taken from the client's mockups.
+$primary: #407d70;
+$success: #407d70;
+$warning: #c98a3a;
+$danger: #b4504f;
+$body-bg: #f9f7f0;
+$body-color: #232c3d;
+$border-color: #e6e2d6;
+$secondary-color: #667080;
+
+$font-family-sans-serif: 'DM Sans Variable', system-ui, sans-serif;
+$headings-font-family: 'Manrope Variable', system-ui, sans-serif;
+$headings-font-weight: 700;
+$headings-letter-spacing: -0.02em;
+
+$border-radius: 0.75rem;
+$border-radius-sm: 0.6rem;
+$border-radius-lg: 1.25rem;
+$input-border-color: #e0dccf;
+$input-padding-y: 0.7rem;
+$input-padding-x: 0.9rem;
+$input-btn-padding-y: 0.7rem;
+$btn-padding-x: 1.15rem;
+$btn-font-weight: 600;
+$form-label-font-weight: 600;
+$form-label-font-size: 0.85rem;
+$input-bg: #fff;
+$dropdown-bg: #fff;
+$card-bg: #fff;
+$modal-content-bg: #fff;
+$card-border-color: $border-color;
+$card-border-radius: $border-radius-lg;
+$card-spacer-x: 1.5rem;
+$card-spacer-y: 1.5rem;
+
+@import 'bootstrap/scss/bootstrap';
+
+:root {
+    --va-sidebar: #ecf3f0;
+    --va-active: #d6e6df;
+    --va-active-text: #2a5a4f;
+    --va-note: #f6efe0;
+    --va-note-text: #755b2c;
+    --va-sidebar-width: 312px;
+}
+
+h1, .h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800; }
+
+.eyebrow {
+    color: $primary;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: $body-color;
+    text-decoration: none;
+
+    &-mark {
+        display: grid;
+        place-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 14px;
+        background: $primary;
+        color: #fff;
+        font-size: 1.4rem;
+    }
+    &-name { display: block; font: 700 1.25rem/1.2 $headings-font-family; letter-spacing: -0.02em; }
+    &-tag { display: block; color: $secondary-color; font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; }
+}
+
+.sidebar {
+    --bs-offcanvas-width: var(--va-sidebar-width);
+    --bs-offcanvas-bg: var(--va-sidebar);
+    background: var(--va-sidebar);
+
+    @include media-breakpoint-up(lg) {
+        position: fixed;
+        inset: 0 auto 0 0;
+        width: var(--va-sidebar-width);
+        // Bootstrap makes .offcanvas-lg transparent with !important on desktop.
+        background-color: var(--va-sidebar) !important;
+        border-right: 1px solid $border-color;
+        overflow-y: auto;
+    }
+
+    &-inner { display: flex; flex-direction: column; min-height: 100%; width: 100%; padding: 1.25rem 1.1rem; }
+    &-title { margin: 1.75rem 0.85rem 0.6rem; color: $secondary-color; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+
+    .nav-link {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.72rem 0.85rem;
+        border-radius: $border-radius;
+        color: #5b6676;
+        font-weight: 500;
+
+        i { font-size: 1.15rem; line-height: 1; }
+        &:hover:not(.disabled), &:focus-visible { background: rgba($primary, 0.08); color: var(--va-active-text); }
+        &.active { background: var(--va-active); color: var(--va-active-text); font-weight: 600; }
+        &.disabled { color: #8a94a0; }
+    }
+}
+
+.soon { margin-left: auto; font-size: 0.7rem; }
+
+.app-main {
+    @include media-breakpoint-up(lg) { margin-left: var(--va-sidebar-width); }
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 66px;
+    padding: 0.6rem clamp(1rem, 3vw, 3rem);
+    border-bottom: 1px solid $border-color;
+}
+
+.page { max-width: 1400px; padding: clamp(1.5rem, 3vw, 2.75rem) clamp(1rem, 3vw, 3rem) 4rem; }
+
+.note { padding: 1rem 1.1rem; border-radius: $border-radius; background: var(--va-note); color: var(--va-note-text); font-size: 0.9rem; }
+
+.btn-outline-soft { @include button-variant(#fff, $border-color, $hover-background: #f6f4ec, $hover-border: #d8d3c4); }
+
+.guest { display: grid; place-items: center; min-height: 100dvh; padding: 1.5rem 1rem; background: var(--va-sidebar); }
+.guest-card { width: 100%; max-width: 430px; }
+
+.search {
+    position: relative;
+    flex: 1 1 260px;
+    max-width: 375px;
+
+    i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: $secondary-color; }
+    .form-control { padding-left: 2.6rem; }
+}
+
+.table-card {
+    overflow: hidden;
+
+    .table { margin: 0; --bs-table-bg: transparent; --bs-table-color: inherit; }
+    th { padding: 0.9rem 1.2rem; background: #fcfbf7; color: $secondary-color; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; white-space: nowrap; }
+    td { padding: 0.95rem 1.2rem; vertical-align: middle; font-size: 0.92rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    &-grey { background: #eeefec; color: #5b6472; }
+    &-green { background: #e2efe9; color: #2a6354; }
+    &-amber { background: #f6ebd3; color: #805a17; }
+    &-red { background: #f6e2e1; color: #963f3e; }
+}
+
+.modal-content { border: 0; border-radius: $border-radius-lg; }
+.modal-header, .modal-footer { border: 0; padding: 1.5rem; align-items: flex-start; }
+.modal-header { padding-bottom: 0.5rem; }
+.modal-footer { padding-top: 0; }
+.modal-body { padding: 0.75rem 1.5rem; }
+
+.facts {
+    display: grid;
+    grid-template-columns: minmax(8rem, auto) 1fr;
+    gap: 0.8rem 1.5rem;
+
+    dt { color: $secondary-color; font-weight: 500; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+}
+.pre-line { white-space: pre-line; }
+
+.history {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li { padding: 0 0 1rem 1rem; border-left: 2px solid var(--va-active); overflow-wrap: anywhere; }
+}
+
+.figures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.75rem;
+
+    > div { padding: 0.85rem 1rem; border: 1px solid $border-color; border-radius: $border-radius; background: #fff; }
+    span { display: block; color: $secondary-color; font-size: 0.82rem; }
+    strong { font-family: $headings-font-family; font-size: 1.1rem; white-space: nowrap; }
+    .figure-main { background: var(--va-sidebar); border-color: var(--va-active); }
+}
+
+.sale-line {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid $border-color;
+    margin-bottom: 1rem;
+
+    &-lot, &-total { grid-column: 1 / -1; }
+    &-total output { display: inline-block; margin-right: 0.75rem; font-weight: 600; white-space: nowrap; }
+
+    @include media-breakpoint-up(xl) {
+        grid-template-columns: minmax(0, 2.4fr) 0.8fr 1.1fr 1fr 1.5fr;
+        &-lot, &-total { grid-column: auto; }
+        &-total { text-align: right; }
+    }
+}
+
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 1rem;
+
+    @include media-breakpoint-up(xl) { grid-template-columns: repeat(var(--columns, 3), 1fr); }
+
+    .card { padding: 1.15rem 1.2rem; color: inherit; text-decoration: none; }
+    span { color: $secondary-color; font-size: 0.85rem; }
+    strong { margin: 0.35rem 0; font-family: $headings-font-family; font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; }
+    small { color: $secondary-color; }
+    a.card:hover { border-color: $primary; }
+}
+
+.chart { position: relative; height: 300px; }
+.meter { height: 8px; border-radius: 8px; background: #dcebe5; overflow: hidden; div { height: 100%; border-radius: 8px; background: #0e8268; } }
+
+.bars {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem 1rem;
+    align-items: center;
+
+    dt { font-weight: 500; }
+    dd { display: flex; align-items: center; gap: 0.6rem; margin: 0; }
+    dd div { height: 16px; border-radius: 0 4px 4px 0; background: #d07a2a; }
+    dd span { white-space: nowrap; font-size: 0.9rem; }
+}
+
+.report-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    gap: 0.9rem;
+
+    .card { padding: 1.1rem 1.3rem; color: inherit; text-decoration: none; }
+    .card:hover { border-color: $primary; }
+    span { color: $secondary-color; font-size: 0.88rem; }
+}
+
+.btn-outline-soft.active { background: var(--va-active); border-color: $primary; color: var(--va-active-text); }
