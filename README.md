@@ -1,42 +1,23 @@
 # Valise Atelier
 
 Application de gestion des cache-valises : production par lots, charges, ventes, caisse et rentabilité.
+Le projet consiste à développer une application web permettant de gérer l’activité de fabrication et de 
+commercialisation de cache-valises. L’application couvre le cycle allant de l’enregistrement des charges de 
+fabrication jusqu’à la vente des produits, au suivi des règlements et au contrôle de la trésorerie. 
+Objectifs 
+• Centraliser les achats de tissu, les frais de couture, d’impression et les autres charges. 
+• Organiser la fabrication par lots et calculer le coût de revient de chaque lot et de chaque unité. 
+• Enregistrer les ventes, les factures, les paiements partiels et les montants restant dus. 
+• Suivre les alimentations, entrées et sorties de l’unique caisse. 
+• Calculer le chiffre d’affaires, le coût des produits vendus et la marge réalisée. 
+• Produire des états consultables et exportables en PDF ou Excel. 
 
-L'application fonctionne en local avec [Laragon](https://laragon.org) : Apache, PHP 8.4.1 ou plus récent, MySQL 8.4 et Node 22.
-Extensions PHP : `pdo_mysql`, `bcmath`, `gd`, `intl` et `zip`.
-
-## Première installation
-
-Dans le terminal de Laragon, depuis le dossier du projet :
-
-```bash
-cp .env.example .env
-# Dans .env : remplir DB_PASSWORD si MySQL en a un, ADMIN_EMAIL et ADMIN_PASSWORD
-mysql -u root -e "CREATE DATABASE cache_valises CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-mysql -u root -e "CREATE DATABASE cache_valises_test CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-composer install
-php artisan key:generate
-php artisan migrate --seed
-npm ci
-npm run build
-```
-
-Ouvrir http://cache-valises.test, ou lancer `php artisan serve` et ouvrir http://127.0.0.1:8000.
-Le mot de passe initial doit être changé à la première connexion.
-
-Le site Apache doit pointer vers le dossier `public/` : sinon le fichier `.env` et ses mots de passe sont lisibles depuis le navigateur.
-
-## Commandes utiles
-
-| Action | Commande |
-|---|---|
-| Démarrer | Laragon, « Démarrer », ou `php artisan serve` |
-| Tests | `php artisan test` |
-| Mise en forme du code | `php vendor/bin/pint` |
-| Reconstruire le style | `npm run build` |
-| Mot de passe perdu | `php artisan admin:reset-password` |
-| Vérifier les comptes | `php artisan app:check` |
-| Données d'essai (base vide) | `php artisan db:seed --class=DemoSeeder` |
-| Sauvegarder les données | `mysqldump -u root cache_valises > backups/cache_valises.sql` |
-
-Recette : [docs/RECETTE.md](docs/RECETTE.md).
+Couche 	                  Technologie / responsabilité 
+Backend 	        Laravel 12-13, PHP, validation serveur et logique métier. 
+Frontend 	        Blade et Bootstrap 5, interface responsive. 
+Base de données 	MySQL, clés étrangères, index et contraintes d’unicité. 
+Authentification 	Laravel Breeze, un seul compte administrateur. 
+Services métier 	ProductionCostService, SalesService, CashService. 
+PDF 	            Laravel DomPDF ou solution compatible. 
+Excel 	            Laravel Excel ou export CSV selon les besoins. 
+Graphiques          Chart.js pour les indicateurs du tableau de bord. 
