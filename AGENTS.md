@@ -2,12 +2,11 @@
 
 Laravel 13, Blade, Bootstrap 5, MySQL 8.4. Single administrator. UI in French, amounts in DT (3 decimals).
 
-PHP, Composer and Node run **only in Docker**; never install them on the host.
+Runs locally on Laragon (Apache, PHP 8.4.1 or later, MySQL 8.4, Node 22). Run the commands in the Laragon terminal, from the project folder.
 
-    docker compose up -d
-    docker compose exec -u www-data app php artisan test
-    docker compose exec -u www-data app ./vendor/bin/pint
-    docker compose run --rm node npm run build
+    php artisan test
+    php vendor/bin/pint
+    npm run build
 
 ## Rules
 - Money is `DECIMAL(15,3)`, computed with bcmath, never floats.
@@ -20,6 +19,7 @@ PHP, Composer and Node run **only in Docker**; never install them on the host.
 - Only finished lots are sold. A sale is a draft (no number), then validated (frozen), then possibly cancelled.
 - Lock order: payable or sale, then lots by id, then sequence or cash register.
 - Reports: `ReportService` builds one `ReportTable` per slug, shown on screen, in PDF and in Excel. PDF is limited to 500 rows (memory).
+- `php artisan app:check` verifies the accounts (read only); extend it with every new money rule.
 - Sensitive operations are recorded with `ActivityLogger`.
 - Business pages go in the `auth` + `password.changed` group of `routes/web.php`; sidebar is `config/navigation.php`.
 - Tests use the `cache_valises_test` database.

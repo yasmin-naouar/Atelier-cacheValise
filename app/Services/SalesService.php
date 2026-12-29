@@ -8,6 +8,7 @@ use App\Exceptions\BusinessRuleException;
 use App\Models\Lot;
 use App\Models\Sale;
 use App\Models\SaleLine;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 
 class SalesService
@@ -24,7 +25,7 @@ class SalesService
     public function createDraft(array $data): Sale
     {
         return DB::transaction(function () use ($data) {
-            $sale = new Sale($data);
+            $sale = new Sale(Arr::except($data, 'lines'));
             $sale->status = SaleStatus::Draft;
             $this->saveWithLines($sale, $data['lines']);
             $this->logger->log('sale.created', $sale);
@@ -40,7 +41,7 @@ class SalesService
     {
         return DB::transaction(function () use ($sale, $data) {
             $sale = $this->lockDraft($sale);
-            $sale->fill($data);
+            $sale->fill(Arr::except($data, 'lines'));
             $sale->lines()->delete();
             $this->saveWithLines($sale, $data['lines']);
             $this->logger->log('sale.updated', $sale, ['amount' => $sale->total]);
